@@ -1,3 +1,8 @@
+# Optimized by ci-cost (https://github.com/mariotavarez/ci-cost)
+# Applied 1 optimization:
+# - [MEDIUM] Add concurrency group to "main.yml"
+# Estimated savings: ~2 min/run
+#
 name: CI
 
 on:
@@ -73,6 +78,10 @@ on:
       - '**/AUTHORS'
       - '**/COPYING'
 
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 env:
   forbuildVariables: use Installer\buildVariables.cmd file
   #qt_version: 5.15.16
